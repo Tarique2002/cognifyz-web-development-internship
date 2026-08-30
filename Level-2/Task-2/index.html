@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cognifyz Technologies Web Development Internship - Level 2 Task 2: Responsive Webpage with CSS Media Queries, Vanilla JavaScript Mobile Navigation, and Adaptive Grid Layouts.">
+    <title>Level 2 - Task 2 | Responsive Design & Mobile Navigation</title>
+
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===================================================================
+         1. ACCESSIBLE HEADER & RESPONSIVE NAVIGATION
+         =================================================================== -->
+    <header class="site-header">
+        <div class="header-container">
+            <!-- Brand Logo -->
+            <a href="#hero" class="brand-logo" aria-label="DevSphere Home">
+                <span class="logo-icon">&#9889;</span>
+                <span class="logo-text">DevSphere<span class="logo-dot">.</span></span>
+            </a>
+
+            <!-- Accessible Hamburger Button for Mobile -->
+            <button id="navToggle" class="hamburger" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation menu">
+                <span class="bar bar-1"></span>
+                <span class="bar bar-2"></span>
+                <span class="bar bar-3"></span>
+            </button>
+
+            <!-- Responsive Navigation Menu -->
+            <nav id="navMenu" class="nav-menu" aria-label="Main Navigation" aria-hidden="false">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#hero" class="nav-link active">Home</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-cta-wrap">
+                    <a href="#contact" class="btn btn-primary nav-cta">Get In Touch</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- ===================================================================
+             2. HERO SECTION
+             =================================================================== -->
+        <section id="hero" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="badge">Cognifyz Internship &bull; Level 2 Task 2</div>
+                    <h1 class="hero-title">Engineering Fluid, High-Performance Web Experiences</h1>
+                    <p class="hero-description">
+                        Demonstrating modern responsive design across Desktop, Laptop, Tablet, and Mobile viewports using pure 
+                        <strong>CSS3 Media Queries</strong>, flexible CSS grid architectures, and accessible <strong>Vanilla JavaScript navigation</strong>.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">Explore Projects &rarr;</a>
+                        <a href="#services" class="btn btn-outline">Our Services</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Fluid Layout</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">6+</span>
+                            <span class="stat-label">Tested Breakpoints</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">0</span>
+                            <span class="stat-label">Layout Overflows</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="visual-card-wrapper">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" 
+                             alt="Modern multi-device coding workspace showcasing responsive development" 
+                             class="hero-img"
+                             loading="eager">
+                        <div class="floating-badge">
+                            <span class="badge-icon">&#128241;</span>
+                            <div class="badge-text">
+                                <strong>Multi-Device Ready</strong>
+                                <span>1440px &rarr; 375px</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             3. ABOUT SECTION
+             =================================================================== -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">About Architecture</span>
+                    <h2 class="section-title">Built for Every Screen Resolution</h2>
+                    <p class="section-subtitle">
+                        From ultra-wide desktop monitors to compact mobile viewports, our responsive architecture guarantees zero horizontal scrolling, optimal line-heights, and seamless visual flow.
+                    </p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="card-icon-box">&#128269;</div>
+                        <h3 class="card-heading">CSS Media Queries</h3>
+                        <p class="card-body-text">
+                            Structured breakpoint logic dynamically transforms layouts across mobile (&lt;768px), tablet (768px&ndash;1023px), and desktop (&ge;1024px).
+                        </p>
+                        <div class="code-snippet">
+                            <code>@media (max-width: 768px) { ... }</code>
+                        </div>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="card-icon-box">&#9878;</div>
+                        <h3 class="card-heading">Fluid Clamp Typography</h3>
+                        <p class="card-body-text">
+                            Scalable typography using <code>clamp()</code> creates smooth, continuous scaling without abrupt jumps between device resolutions.
+                        </p>
+                        <div class="code-snippet">
+                            <code>font-size: clamp(1.75rem, 4vw, 2.75rem);</code>
+                        </div>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="card-icon-box">&#9881;</div>
+                        <h3 class="card-heading">Accessible Navigation</h3>
+                        <p class="card-body-text">
+                            Interactive hamburger navigation with full ARIA landmarks, keyboard escape listeners, and automatic click-outside dismissal.
+                        </p>
+                        <div class="code-snippet">
+                            <code>aria-expanded="true"</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             4. SERVICES SECTION (3 Responsive Cards)
+             =================================================================== -->
+        <section id="services" class="services-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Our Capabilities</span>
+                    <h2 class="section-title">Full-Spectrum Responsive Solutions</h2>
+                    <p class="section-subtitle">
+                        Explore how adaptive layout patterns, modern CSS grids, and mobile-first principles deliver exceptional user experiences.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+                    <!-- Service Card 1 -->
+                    <article class="service-card">
+                        <div class="service-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80" 
+                                 alt="Responsive UI Layout and wireframing wireframe" 
+                                 loading="lazy">
+                            <span class="service-category">Layout Design</span>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Fluid Grid Architecture</h3>
+                            <p class="service-desc">
+                                Dynamic CSS Grid and Flexbox layouts that automatically wrap, stretch, and align content based on available space without overflow.
+                            </p>
+                            <a href="#contact" class="service-link">Inquire Service &rarr;</a>
+                        </div>
+                    </article>
+
+                    <!-- Service Card 2 -->
+                    <article class="service-card">
+                        <div class="service-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=600&q=80" 
+                                 alt="Mobile-first responsive web development" 
+                                 loading="lazy">
+                            <span class="service-category">Mobile Engineering</span>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Mobile-First Strategy</h3>
+                            <p class="service-desc">
+                                Core stylesheet built for constrained mobile screens first, then progressively enhanced with media queries for larger viewports.
+                            </p>
+                            <a href="#contact" class="service-link">Inquire Service &rarr;</a>
+                        </div>
+                    </article>
+
+                    <!-- Service Card 3 -->
+                    <article class="service-card">
+                        <div class="service-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" 
+                                 alt="Performance metrics and responsive analytics" 
+                                 loading="lazy">
+                            <span class="service-category">Optimization</span>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Asset &amp; Vitals Optimization</h3>
+                            <p class="service-desc">
+                                Responsive images with automatic aspect ratios, lazy loading, and fluid vector icons for sub-second page rendering times.
+                            </p>
+                            <a href="#contact" class="service-link">Inquire Service &rarr;</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             5. PROJECTS SECTION (Responsive Project Cards Grid)
+             =================================================================== -->
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Featured Work</span>
+                    <h2 class="section-title">Responsive Project Showcase</h2>
+                    <p class="section-subtitle">
+                        A curated selection of responsive web applications engineered for cross-device compatibility and peak aesthetic fidelity.
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <article class="project-card">
+                        <div class="project-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" 
+                                 alt="Nova Design System Component Library" 
+                                 loading="lazy">
+                            <div class="project-overlay">
+                                <span class="project-tag">Design System</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Nova Component Architecture</h3>
+                            <p class="project-desc">
+                                A comprehensive design system containing 40+ accessible UI components tested across all major device dimensions.
+                            </p>
+                            <div class="project-tech">
+                                <span>HTML5</span>
+                                <span>CSS Grid</span>
+                                <span>Accessibility</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project-card">
+                        <div class="project-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" 
+                                 alt="Apex Analytics Dashboard Interface" 
+                                 loading="lazy">
+                            <div class="project-overlay">
+                                <span class="project-tag">Dashboard</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Apex Analytics Dashboard</h3>
+                            <p class="project-desc">
+                                Real-time telemetry monitoring interface with responsive chart containers and dynamic layout reflow.
+                            </p>
+                            <div class="project-tech">
+                                <span>Flexbox</span>
+                                <span>Media Queries</span>
+                                <span>DataViz</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="project-card">
+                        <div class="project-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1555421689-491a97ff2040?auto=format&fit=crop&w=600&q=80" 
+                                 alt="Zenith Mobile E-Commerce Storefront" 
+                                 loading="lazy">
+                            <div class="project-overlay">
+                                <span class="project-tag">E-Commerce</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Zenith Mobile Storefront</h3>
+                            <p class="project-desc">
+                                Mobile-first e-commerce shopping experience featuring smooth touch drawers and responsive product filters.
+                            </p>
+                            <div class="project-tech">
+                                <span>Vanilla JS</span>
+                                <span>Touch UI</span>
+                                <span>CSS3</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="project-card">
+                        <div class="project-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=600&q=80" 
+                                 alt="CloudPulse Telemetry Control Hub" 
+                                 loading="lazy">
+                            <div class="project-overlay">
+                                <span class="project-tag">Cloud UI</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">CloudPulse Telemetry Hub</h3>
+                            <p class="project-desc">
+                                Mission-critical cloud operations portal with adaptive sidebar navigation and high-contrast dark theme.
+                            </p>
+                            <div class="project-tech">
+                                <span>Dark Mode</span>
+                                <span>Responsive Nav</span>
+                                <span>Clean CSS</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             6. CONTACT SECTION (Interactive Form + Info)
+             =================================================================== -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="contact-layout">
+                    <!-- Left: Contact Details & Context -->
+                    <div class="contact-info-panel">
+                        <span class="section-tag-light">Get In Touch</span>
+                        <h2 class="contact-panel-title">Let's Discuss Your Next Web Project</h2>
+                        <p class="contact-panel-desc">
+                            Have questions regarding responsive web architectures, performance optimization, or internship task deliverables? Send us a message!
+                        </p>
+                        
+                        <div class="contact-details-list">
+                            <div class="contact-detail-item">
+                                <span class="detail-icon">&#9993;</span>
+                                <div>
+                                    <strong>Email Address</strong>
+                                    <p>internship@cognifyz.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-detail-item">
+                                <span class="detail-icon">&#128205;</span>
+                                <div>
+                                    <strong>Location &amp; Delivery</strong>
+                                    <p>Cognifyz Technologies &bull; Virtual Internship</p>
+                                </div>
+                            </div>
+                            <div class="contact-detail-item">
+                                <span class="detail-icon">&#9200;</span>
+                                <div>
+                                    <strong>Response Time</strong>
+                                    <p>Within 24 business hours</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Responsive Contact Form -->
+                    <div class="contact-form-panel">
+                        <form id="contactForm" class="contact-form" novalidate>
+                            <div class="form-group">
+                                <label for="name" class="form-label">Full Name <span class="required">*</span></label>
+                                <input type="text" id="name" name="name" class="form-control" placeholder="e.g. Alex Morgan" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" class="form-control" placeholder="e.g. alex@example.com" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" id="subject" name="subject" class="form-control" placeholder="e.g. Responsive Project Inquiry">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message" class="form-label">Message <span class="required">*</span></label>
+                                <textarea id="message" name="message" class="form-control" rows="4" placeholder="Type your message here..." required></textarea>
+                            </div>
+
+                            <div id="formFeedback" class="form-feedback" style="display: none;"></div>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <span>Send Message &rarr;</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================
+         7. FOOTER
+         =================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <a href="#hero" class="brand-logo footer-logo">
+                        <span class="logo-icon">&#9889;</span>
+                        <span class="logo-text">DevSphere<span class="logo-dot">.</span></span>
+                    </a>
+                    <p class="footer-tagline">
+                        Demonstrating pure CSS media queries, responsive grids, and accessible Vanilla JS mobile navigation.
+                    </p>
+                    <div class="compliance-badge">
+                        &check; Level 2 Task 2 &bull; Fully Responsive &amp; Verified
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Internship Details</h4>
+                    <ul class="footer-links">
+                        <li><span>Track: Web Development</span></li>
+                        <li><span>Level: 2</span></li>
+                        <li><span>Task: 2 (Responsive Design)</span></li>
+                        <li><span>Organization: Cognifyz Technologies</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 DevSphere &bull; Cognifyz Technologies Web Development Internship Submission.</p>
+                <div class="footer-meta-tags">
+                    <span class="meta-tag">1440px &rarr; 375px Tested</span>
+                    <span class="meta-tag">Accessible Navigation</span>
+                    <span class="meta-tag">Zero Overflows</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

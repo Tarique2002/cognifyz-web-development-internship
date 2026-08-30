@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cognifyz Technologies Web Development Internship - Level 3 Task 1: Responsive Image Gallery with Click-to-Enlarge Lightbox and Automatic Image Slideshow.">
+    <title>Level 3 - Task 1 | Image Manipulation (Gallery & Slideshow)</title>
+
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===================================================================
+         1. SITE HEADER & NAVIGATION
+         =================================================================== -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="#hero" class="brand-logo" aria-label="PixelGrid Home">
+                <span class="logo-icon">&#128444;</span>
+                <span class="logo-text">PixelGrid<span class="logo-dot">.</span></span>
+            </a>
+
+            <nav class="nav-menu" aria-label="Main Navigation">
+                <ul class="nav-list">
+                    <li><a href="#slideshow-section" class="nav-link">Featured Slideshow</a></li>
+                    <li><a href="#gallery-section" class="nav-link">Interactive Gallery</a></li>
+                    <li><a href="#features-section" class="nav-link">Features</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- ===================================================================
+             2. HERO SECTION
+             =================================================================== -->
+        <section id="hero" class="hero-section">
+            <div class="container hero-container text-center">
+                <div class="badge">Cognifyz Internship &bull; Level 3 Task 1</div>
+                <h1 class="hero-title">High-Fidelity Image Manipulation &amp; Presentation</h1>
+                <p class="hero-description">
+                    A dual-featured frontend showcase satisfying all internship requirements: an 
+                    <strong>interactive thumbnail gallery with accessible lightbox enlargement</strong> and a 
+                    <strong>smooth automated image slideshow</strong> with manual playback controls.
+                </p>
+                <div class="hero-actions">
+                    <a href="#slideshow-section" class="btn btn-primary">&#9654; View Slideshow</a>
+                    <a href="#gallery-section" class="btn btn-outline">&#128269; Explore Gallery</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             3. AUTOMATIC IMAGE SLIDESHOW SECTION
+             =================================================================== -->
+        <section id="slideshow-section" class="task-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag section-tag-slideshow">Requirement 2 &bull; Automated Carousel</span>
+                    <h2 class="section-title">Automatic Image Slideshow</h2>
+                    <p class="section-subtitle">
+                        Featuring smooth crossfades, synchronized progress tracking, manual Prev/Next buttons, slide indicators, and hover-to-pause interactions.
+                    </p>
+                </div>
+
+                <!-- Featured Slideshow Container -->
+                <div id="featuredSlideshow" class="slideshow-wrapper" aria-roledescription="carousel" aria-label="Featured Technology Slideshow">
+                    
+                    <!-- Slides Track -->
+                    <div class="slideshow-track">
+                        
+                        <!-- Slide 1 -->
+                        <div class="slideshow-item is-active" aria-hidden="false">
+                            <img src="assets/slide-1.jpg" 
+                                 alt="Advanced Microchip Processing & Hardware Architecture" 
+                                 class="slide-image"
+                                 loading="eager">
+                            <div class="slide-caption">
+                                <span class="slide-badge">Slide 01 / 04</span>
+                                <h3 class="slide-title">Silicon Architecture &amp; Embedded Microprocessors</h3>
+                                <p class="slide-desc">Next-generation 3nm semiconductor fabrication pushing high-performance compute bounds.</p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="slideshow-item" aria-hidden="true">
+                            <img src="assets/slide-2.jpg" 
+                                 alt="Server Farm Data Center with High Density Racks" 
+                                 class="slide-image"
+                                 loading="lazy">
+                            <div class="slide-caption">
+                                <span class="slide-badge">Slide 02 / 04</span>
+                                <h3 class="slide-title">Hyperscale Cloud Data Center Clusters</h3>
+                                <p class="slide-desc">Resilient multi-region server nodes with automated traffic orchestration and low latency.</p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="slideshow-item" aria-hidden="true">
+                            <img src="assets/slide-3.jpg" 
+                                 alt="Cybersecurity Operations and Threat Intelligence" 
+                                 class="slide-image"
+                                 loading="lazy">
+                            <div class="slide-caption">
+                                <span class="slide-badge">Slide 03 / 04</span>
+                                <h3 class="slide-title">Zero-Trust Cybersecurity Defense</h3>
+                                <p class="slide-desc">Real-time threat telemetry identification and end-to-end packet encryption pipelines.</p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 4 -->
+                        <div class="slideshow-item" aria-hidden="true">
+                            <img src="assets/slide-4.jpg" 
+                                 alt="Artificial Neural Network Topology Visualization" 
+                                 class="slide-image"
+                                 loading="lazy">
+                            <div class="slide-caption">
+                                <span class="slide-badge">Slide 04 / 04</span>
+                                <h3 class="slide-title">Deep Learning Neural Graph Systems</h3>
+                                <p class="slide-desc">Distributed model inference operating across high-bandwidth heterogeneous GPU clusters.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Slide Navigation Controls -->
+                    <button id="slidePrevBtn" class="slide-nav-btn prev-btn" type="button" aria-label="Previous Slide">
+                        &#10094;
+                    </button>
+                    <button id="slideNextBtn" class="slide-nav-btn next-btn" type="button" aria-label="Next Slide">
+                        &#10095;
+                    </button>
+
+                    <!-- Synchronized Progress Bar -->
+                    <div class="progress-track">
+                        <div id="slideProgressBar" class="progress-bar"></div>
+                    </div>
+
+                    <!-- Slide Indicator Dots -->
+                    <div class="slide-indicators" role="tablist">
+                        <button class="indicator-dot is-active" data-slide-to="0" type="button" role="tab" aria-selected="true" aria-label="Go to slide 1">
+                            <span>01</span> Silicon
+                        </button>
+                        <button class="indicator-dot" data-slide-to="1" type="button" role="tab" aria-selected="false" aria-label="Go to slide 2">
+                            <span>02</span> Hyperscale
+                        </button>
+                        <button class="indicator-dot" data-slide-to="2" type="button" role="tab" aria-selected="false" aria-label="Go to slide 3">
+                            <span>03</span> Security
+                        </button>
+                        <button class="indicator-dot" data-slide-to="3" type="button" role="tab" aria-selected="false" aria-label="Go to slide 4">
+                            <span>04</span> Neural
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             4. RESPONSIVE IMAGE GALLERY SECTION
+             =================================================================== -->
+        <section id="gallery-section" class="task-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag section-tag-gallery">Requirement 1 &bull; Interactive Gallery</span>
+                    <h2 class="section-title">Responsive Thumbnail Gallery</h2>
+                    <p class="section-subtitle">
+                        Click any thumbnail below to launch the modal Lightbox view with high-resolution imagery, keyboard navigation, and detailed captions.
+                    </p>
+                </div>
+
+                <!-- Gallery Thumbnail Grid -->
+                <div class="gallery-grid">
+                    
+                    <!-- Card 1 -->
+                    <article class="gallery-card" 
+                             data-full-img="assets/gallery-1.jpg"
+                             data-description="High-speed distributed mesh computing topology ensuring 99.999% global availability.">
+                        <button class="thumbnail-btn" type="button" aria-label="Enlarge Global Cloud Infrastructure">
+                            <div class="thumbnail-wrap">
+                                <img src="assets/gallery-1.jpg" 
+                                     alt="Global Cloud Infrastructure and Digital Network" 
+                                     class="thumbnail-img"
+                                     loading="lazy">
+                                <div class="thumbnail-overlay">
+                                    <span class="overlay-icon">&#128269;</span>
+                                    <span class="overlay-text">Click to Enlarge</span>
+                                </div>
+                            </div>
+                        </button>
+                        <div class="card-caption">
+                            <span class="caption-tag">Cloud Systems</span>
+                            <h3 class="caption-title">Global Cloud Infrastructure</h3>
+                        </div>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="gallery-card" 
+                             data-full-img="assets/gallery-2.jpg"
+                             data-description="Modular clean architecture adhering to strict typing, test-driven validation, and semantic patterns.">
+                        <button class="thumbnail-btn" type="button" aria-label="Enlarge Modern Code Architecture">
+                            <div class="thumbnail-wrap">
+                                <img src="assets/gallery-2.jpg" 
+                                     alt="Syntax Highlighting on Software Developer IDE" 
+                                     class="thumbnail-img"
+                                     loading="lazy">
+                                <div class="thumbnail-overlay">
+                                    <span class="overlay-icon">&#128269;</span>
+                                    <span class="overlay-text">Click to Enlarge</span>
+                                </div>
+                            </div>
+                        </button>
+                        <div class="card-caption">
+                            <span class="caption-tag">Engineering</span>
+                            <h3 class="caption-title">Modern Code Architecture</h3>
+                        </div>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="gallery-card" 
+                             data-full-img="assets/gallery-3.jpg"
+                             data-description="Atomic design tokens, high-contrast palette harmonies, and fluid viewport typography scaling.">
+                        <button class="thumbnail-btn" type="button" aria-label="Enlarge Accessible Design Systems">
+                            <div class="thumbnail-wrap">
+                                <img src="assets/gallery-3.jpg" 
+                                     alt="Modern User Interface Design Systems and Wireframes" 
+                                     class="thumbnail-img"
+                                     loading="lazy">
+                                <div class="thumbnail-overlay">
+                                    <span class="overlay-icon">&#128269;</span>
+                                    <span class="overlay-text">Click to Enlarge</span>
+                                </div>
+                            </div>
+                        </button>
+                        <div class="card-caption">
+                            <span class="caption-tag">UI / UX</span>
+                            <h3 class="caption-title">Accessible Design Systems</h3>
+                        </div>
+                    </article>
+
+                    <!-- Card 4 -->
+                    <article class="gallery-card" 
+                             data-full-img="assets/gallery-4.jpg"
+                             data-description="Qubit superposition and entanglement processors executing complex cryptographic algorithms.">
+                        <button class="thumbnail-btn" type="button" aria-label="Enlarge Quantum Processing Hardware">
+                            <div class="thumbnail-wrap">
+                                <img src="assets/gallery-4.jpg" 
+                                     alt="Abstract Quantum Computing and High-Speed Processing" 
+                                     class="thumbnail-img"
+                                     loading="lazy">
+                                <div class="thumbnail-overlay">
+                                    <span class="overlay-icon">&#128269;</span>
+                                    <span class="overlay-text">Click to Enlarge</span>
+                                </div>
+                            </div>
+                        </button>
+                        <div class="card-caption">
+                            <span class="caption-tag">Computing</span>
+                            <h3 class="caption-title">Quantum Processing Hardware</h3>
+                        </div>
+                    </article>
+
+                    <!-- Card 5 -->
+                    <article class="gallery-card" 
+                             data-full-img="assets/gallery-5.jpg"
+                             data-description="Unified responsive layouts functioning seamlessly across handheld, tablet, and foldable devices.">
+                        <button class="thumbnail-btn" type="button" aria-label="Enlarge Multi-Platform Ecosystems">
+                            <div class="thumbnail-wrap">
+                                <img src="assets/gallery-5.jpg" 
+                                     alt="Mobile App Development and Responsive Testing" 
+                                     class="thumbnail-img"
+                                     loading="lazy">
+                                <div class="thumbnail-overlay">
+                                    <span class="overlay-icon">&#128269;</span>
+                                    <span class="overlay-text">Click to Enlarge</span>
+                                </div>
+                            </div>
+                        </button>
+                        <div class="card-caption">
+                            <span class="caption-tag">Mobile</span>
+                            <h3 class="caption-title">Multi-Platform Ecosystems</h3>
+                        </div>
+                    </article>
+
+                    <!-- Card 6 -->
+                    <article class="gallery-card" 
+                             data-full-img="assets/gallery-6.jpg"
+                             data-description="Continuous metric streaming visualizing throughput, latency distribution, and resource consumption.">
+                        <button class="thumbnail-btn" type="button" aria-label="Enlarge Real-Time Telemetry Dashboard">
+                            <div class="thumbnail-wrap">
+                                <img src="assets/gallery-6.jpg" 
+                                     alt="Financial and Performance Metrics Dashboard" 
+                                     class="thumbnail-img"
+                                     loading="lazy">
+                                <div class="thumbnail-overlay">
+                                    <span class="overlay-icon">&#128269;</span>
+                                    <span class="overlay-text">Click to Enlarge</span>
+                                </div>
+                            </div>
+                        </button>
+                        <div class="card-caption">
+                            <span class="caption-tag">Analytics</span>
+                            <h3 class="caption-title">Real-Time Telemetry Dashboard</h3>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             5. TECHNICAL FEATURES & HIGHLIGHTS
+             =================================================================== -->
+        <section id="features-section" class="task-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag section-tag-info">Architecture Highlights</span>
+                    <h2 class="section-title">Built for Performance &amp; Accessibility</h2>
+                    <p class="section-subtitle">
+                        Key engineering techniques utilized in building this responsive image manipulation interface.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">&#128247;</div>
+                        <h3 class="feature-title">Fluid Responsive Scaling</h3>
+                        <p class="feature-desc">Aspect-ratio preservation and dynamic grid reflows ensure images never warp or overflow across mobile, tablet, and desktop viewports.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">&#9889;</div>
+                        <h3 class="feature-title">Synchronized Timing Engine</h3>
+                        <p class="feature-desc">Slideshow timing automatically pauses during manual user hover/focus and smoothly resumes without state drift.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">&#9878;</div>
+                        <h3 class="feature-title">Full Keyboard Support</h3>
+                        <p class="feature-desc">Interactive Lightbox supports Escape to close, Left/Right arrow keys for navigation, and focus restoration to trigger buttons.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================
+         6. INTERACTIVE LIGHTBOX MODAL DIALOG
+         =================================================================== -->
+    <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Enlarged Image View">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-dialog">
+            
+            <!-- Close Button -->
+            <button id="lightboxClose" class="lightbox-btn close-btn" type="button" aria-label="Close Lightbox">
+                &times;
+            </button>
+
+            <!-- Lightbox Navigation Arrows -->
+            <button id="lightboxPrev" class="lightbox-btn arrow-btn prev-arrow" type="button" aria-label="Previous Image">
+                &#10094;
+            </button>
+            <button id="lightboxNext" class="lightbox-btn arrow-btn next-arrow" type="button" aria-label="Next Image">
+                &#10095;
+            </button>
+
+            <!-- Enlarged Image Container -->
+            <div class="lightbox-image-wrap">
+                <img id="lightboxImg" src="" alt="Enlarged Image" class="lightbox-image">
+            </div>
+
+            <!-- Lightbox Metadata / Caption Bar -->
+            <div class="lightbox-caption-bar">
+                <div class="lightbox-info">
+                    <div class="lightbox-meta-top">
+                        <span id="lightboxCategory" class="caption-tag">Category</span>
+                        <span id="lightboxCounter" class="lightbox-counter">1 of 6</span>
+                    </div>
+                    <h3 id="lightboxTitle" class="lightbox-title">Image Title</h3>
+                    <p id="lightboxDesc" class="lightbox-desc">Detailed image description.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         7. SITE FOOTER
+         =================================================================== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <div class="footer-title">Cognifyz Technologies &mdash; Web Development Internship</div>
+                <p class="footer-subtitle">Level 3 Task 1: Image Manipulation (Gallery &amp; Slideshow)</p>
+            </div>
+            <div class="footer-checks">
+                <span class="check-pill">&check; Responsive Grid Gallery</span>
+                <span class="check-pill">&check; Interactive Lightbox</span>
+                <span class="check-pill">&check; Automatic Slideshow</span>
+                <span class="check-pill">&check; Keyboard Accessible</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
